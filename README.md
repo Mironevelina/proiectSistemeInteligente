@@ -1,48 +1,52 @@
-Sistem Multi-Agent (SMA) pentru Audit și Diagnostic Tehnic
-Descrierea Problemei
-Acest proiect implementează un sistem hibrid pentru monitorizarea și auditarea componentelor hardware/software. Problema abordată este necesitatea unui asistent inteligent care să poată interpreta date tehnice brute și să ofere soluții de diagnostic folosind un model de limbaj (LLM).
+Sistem Multi-Agent pentru Audit și Diagnostic Tehnic (JADE + Pydantic AI)
+Echipa: Vavrici Ioana Veronica & Miron Evelina
 
-Sistemul utilizează agenți JADE pentru coordonare și comunicare, integrați cu un agent executor în Python bazat pe Pydantic AI.
+Curs: Sisteme Inteligente
 
-Tehnologii Utilizate
-Java 1.8 & JADE: Managementul agenților și protocolul FIPA-Request.
+ Descrierea Proiectului
+Acest sistem utilizează o arhitectură hibridă pentru a oferi consultanță tehnică inteligentă. Agenții JADE gestionează interfața și fluxul de comunicare, în timp ce un agent executor în Python (Pydantic AI) procesează cererile folosind modelul Qwen 2.5 prin Ollama.
 
-Python 3.10+ & FastAPI: Backend-ul pentru serviciile AI.
-
-Pydantic AI & Ollama: Integrarea modelului Qwen 2.5 pentru procesarea limbajului natural.
-
-Instalare și Configurare
-1. Prerechizite
+ Instalare și Configurare
+1. Componenta AI (Python & Ollama)
 Instalați Ollama și descărcați modelul: ollama run qwen2.5:1.5b.
 
-Asigurați-vă că aveți JADE (bibliotecile .jar) configurate în Eclipse.
-
-2. Configurare Python
-Navigați în folderul python_service și instalați dependențele:
+Instalați bibliotecile necesare:
 
 Bash
 
 pip install fastapi uvicorn pydantic-ai
-Lansare în Execuție
-Pasul 1: Pornirea Backend-ului AI
-Deschideți un terminal în /python_service/src și rulați:
+2. Componenta Java (JADE)
+Importați proiectul în Eclipse.
+
+Asigurați-vă că fișierul jade.jar este adăugat în Build Path.
+
+ Lansarea în Execuție (Ordinea corectă)
+Pasul 1: Pornirea Serverului Python
+Deschideți un terminal în folderul python_service/src și rulați:
 
 PowerShell
 
 $env:USE_OLLAMA="1"
 py -m uvicorn app:app --reload --port 8000
-Verificați dacă apare mesajul: Application startup complete.
+Așteptați mesajul: INFO: Application startup complete.
 
-Pasul 2: Pornirea Platformei JADE
-Lansați Eclipse și porniți configurația JADE.
+Pasul 2: Pornirea Agenților JADE din Eclipse
+Click dreapta pe proiect -> Run As -> Run Configurations.
 
-Agenții manager, expert și auditor se vor porni automat.
+Main Class: jade.Boot.
 
-Verificați consola pentru mesajul: ExpertAgent s-a inregistrat in DF.
+Program Arguments:
 
-Pasul 3: Utilizarea Aplicației
-În fereastra Audit Manager Console, introduceți o cerere (ex: "30 celsius to Fahrenheit").
+Plaintext
 
-Apăsați butonul Ask Expert și așteptați răspunsul diagnostic.
+-gui -agents manager:agents.ManagerAgent;expert:agents.ExpertAgent;auditor:agents.AuditorAgent
+Apăsați Run.
 
-Pentru oprirea sistemului, folosiți butonul Shut Down System.
+Utilizarea Aplicației
+În fereastra Audit Manager Console, introduceți o cerere (ex: 30 celsius to Fahrenheit).
+
+Apăsați Ask Expert pentru a primi diagnosticul de la AI.
+
+Verificați Sniffer Agent pentru a vedea fluxul de mesaje FIPA-Request.
+
+Folosiți butonul Shut Down System pentru închiderea coordonată a agenților.
